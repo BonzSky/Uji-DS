@@ -5,7 +5,19 @@ const HDR = [['ultg','ULTG'],['lokasi_gi','Lokasi GI'],['bay','Bay'],['tanggal',
  ['merk','Merk'],['tipe','Type'],['teg_nom','Teg. Nom'],['thn_buat','Thn Buat','number'],
  ['thn_operasi','Thn Operasi','number'],['no_seri','No. Seri (R/S/T)']];
 const SIGN = [['mgr_ultg','Manager ULTG'],['pengawas','Pengawas Pekerjaan'],['pelaksana','Pelaksana Pekerjaan']];
-let titik = [], cur = {};
+const TITIK = [
+ [1,'A. TAHANAN PENTANAHAN','','Tahanan Pentanahan grounding PMS','R < 1 Ω (terlepas dari struktur)','Ω'],
+ [2,'A. TAHANAN PENTANAHAN','','Tahanan Pentanahan PMS tanah','R < 1 Ω (terlepas dari struktur)','Ω'],
+ [3,'B. TAHANAN KONTAK','','Tahanan kontak pisau-pisau (PMS posisi masuk)','R ≤ 120% nilai pabrikan / FAT / komisioning','Ω'],
+ [4,'B. TAHANAN KONTAK','','Tahanan kontak klem-klem (PMS posisi masuk)','R ≤ 120% nilai pabrikan / FAT / komisioning','Ω'],
+ [5,'C. TAHANAN ISOLASI','','Terminal utama - body (base plate)','1 MΩ/1 kV','MΩ'],
+ [6,'D. TEGANGAN AC/DC','a.','Tegangan AC di MCB lemari kontrol PMS','85% < Vn < 110% (IEC 56-2 kl.17)','V'],
+ [7,'D. TEGANGAN AC/DC','b.','Tegangan DC di terminal lemari kontrol PMS','85% < Vn < 110% (IEC 56-2 kl.17)','V'],
+ [8,'E. PENGUKURAN MOTOR PENGGERAK PMS','a.','Arus running motor penggerak','','A'],
+ [9,'E. PENGUKURAN MOTOR PENGGERAK PMS','b.','Waktu buka PMS','','ms'],
+ [10,'E. PENGUKURAN MOTOR PENGGERAK PMS','c.','Waktu tutup PMS','','ms']
+].map(([id,grup,kode,nama,acuan,satuan])=>({id,grup,kode,nama,acuan,satuan}));
+const titik = TITIK; let cur = {};
 const show = id => ['login','list','form'].forEach(v => $('#'+v).classList.toggle('hide', v !== id));
 const esc = v => v == null ? '' : String(v).replace(/"/g,'&quot;');
 
@@ -13,7 +25,6 @@ async function init() {
   const { data } = await sb.auth.getSession();
   if (!data.session) return show('login');
   $('#user').textContent = data.session.user.email;
-  titik = (await sb.from('titik_ukur').select('*').order('urutan')).data || [];
   loadList();
 }
 $('#btnLogin').onclick = async () => {
