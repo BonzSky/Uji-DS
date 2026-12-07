@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Pemeliharaan PMS</title>
+<style>
+:root{--bg:#f5f6f8;--fg:#1c2330;--card:#fff;--bd:#d5d9e0;--pri:#0b6aa8;--err:#d33}
+@media(prefers-color-scheme:dark){:root{--bg:#161a21;--fg:#e8ebf0;--card:#1f242d;--bd:#363d4a;--pri:#4aa3df;--err:#ff6b6b}}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{background:var(--pri);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+main{max-width:1200px;margin:16px auto;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:14px}
+input,select,textarea,button{font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}
+button{cursor:pointer;background:var(--pri);color:#fff;border:0}button.sec{background:none;color:var(--pri);border:1px solid var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:12px;margin-bottom:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:1000px}
+th,td{border:1px solid var(--bd);padding:4px;text-align:center}td.l{text-align:left}
+td input{width:70px}td input.w{width:120px}.grp td{background:var(--bg);font-weight:600;text-align:left}
+.akhir{background:rgba(11,106,168,.08)}.err{border-color:var(--err)!important;outline:1px solid var(--err)}
+.hide{display:none}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#msg{color:var(--err);margin-top:8px}
+@media print{header,.row,#msg{display:none}input,select,textarea{border:0}}
+</style></head><body>
+<header><b>Form Pemeliharaan Offline PMS (FR.04-TRS.16)</b><span id="user"></span></header>
+<main>
+<section id="login" class="card hide" style="max-width:360px;margin:40px auto">
+ <h3>Masuk</h3><label>Email</label><input id="em" type="email" style="width:100%">
+ <label style="margin-top:8px">Password</label><input id="pw" type="password" style="width:100%">
+ <div class="row"><button id="btnLogin">Masuk</button></div><div id="lmsg" style="color:var(--err);margin-top:8px"></div>
+</section>
+<section id="list" class="hide"><div class="row" style="justify-content:space-between;margin:0 0 10px">
+ <h3 style="margin:0">Daftar Laporan</h3><span><button id="btnNew">+ Laporan Baru</button> <button class="sec" id="btnOut">Keluar</button></span></div>
+ <div class="card scroll"><table id="tbl"></table></div></section>
+<section id="form" class="hide"></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
