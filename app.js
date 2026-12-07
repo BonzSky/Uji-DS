@@ -74,19 +74,23 @@ function draw() {
   <tr>${'<th>R</th><th>S</th><th>T</th>'.repeat(3)}</tr>${rows}</table></div>
   <div class="card"><label>Catatan (wajib jika ada kendala pengujian)</label><textarea data-h="catatan" style="width:100%" rows="3">${L.catatan || ''}</textarea>
   <div class="grid" style="margin-top:10px">${SIGN.map(([k, n]) => `<div><label>${n}</label><input style="width:100%" data-h="${k}" value="${esc(L[k])}"></div>`).join('')}</div></div>
-  <div class="row"><button class="sec" onclick="loadList()">← Kembali</button><button onclick="save('draft')">Simpan Draft</button>
-  <button onclick="save('final')">Simpan Final</button><button class="sec" onclick="window.print()">Cetak</button></div><div id="msg"></div>`;
+  <div class="row"><button class="sec" onclick="loadList()">← Kembali</button><button class="sv" onclick="save('draft')">Simpan Draft</button>
+  <button class="sv" onclick="save('final')">Simpan Final</button><button class="sec" onclick="window.print()">Cetak</button></div><div id="msg"></div><div style="font-size:12px;margin-top:6px">Tombol Simpan aktif setelah semua Kondisi Akhir (R/S/T) terisi.</div>`;
+  $$('[data-f^=akhir_]').forEach(e => e.oninput = chk); chk();
   if (ro) $$('#form input,#form select,#form textarea').forEach(e => e.disabled = true);
+}
+function chk() {
+  const ok = $$('[data-f^=akhir_]').every(e => e.value !== '');
+  $$('.sv').forEach(b => b.disabled = !ok);
 }
 async function save(status) {
   const l = {}, its = {};
   $$('[data-h]').forEach(e => l[e.dataset.h] = e.value === '' ? null : e.type === 'number' ? +e.value : e.value);
   $$('[data-i]').forEach(e => (its[e.dataset.i] ??= { titik_ukur_id: +e.dataset.i })[e.dataset.f] = e.value === '' ? null : e.type === 'number' ? +e.value : e.value);
   $$('.err').forEach(e => e.classList.remove('err'));
-  if (status === 'final') {
-    const bad = $$('[data-h]:not([data-h=catatan]):not([data-h=mgr_ultg]):not([data-h=pengawas]):not([data-h=pelaksana]),[data-f^=akhir_]').filter(e => e.value === '');
-    if (bad.length) { bad.forEach(e => e.classList.add('err')); return $('#msg').textContent = `Lengkapi ${bad.length} kolom wajib (ditandai merah).`; }
-  }
+  const akhir = '[data-f^=akhir_]', hdr = '[data-h]:not([data-h=catatan]):not([data-h=mgr_ultg]):not([data-h=pengawas]):not([data-h=pelaksana])';
+  const bad = $$(status === 'final' ? akhir + ',' + hdr : akhir).filter(e => e.value === '');
+  if (bad.length) { bad.forEach(e => e.classList.add('err')); return $('#msg').textContent = `Lengkapi ${bad.length} kolom wajib (ditandai merah).`; }
   l.status = status;
   let id = cur.id, r;
   if (id) r = await sb.from('laporan').update(l).eq('id', id);
